@@ -1,0 +1,61 @@
+
+services:
+  redis:
+    image: redis:latest
+    container_name: redis_cache
+    restart: always
+    ports:
+      - "6378:6379"
+    networks:
+      - app_network
+    volumes:
+      - redis_data:/data
+  
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    env_file: .env
+    environment:
+      - MYSQL_DATABASE=${DB_NAME}
+      - MYSQL_USER=${DB_USER}
+      - MYSQL_PASSWORD=${DB_PASS}
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASS}
+      - MYSQL_TCP_PORT=${DB_PORT}
+    ports:
+      - "3305:3305"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app_network
+  
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - port=5000
+      - DB_HOST=mysql
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASS}
+      - DB_DATABASE=${DB_NAME}
+    container_name: mycv_app
+    restart: always
+    depends_on:
+      - mysql
+      - redis
+    ports:
+      - "3000:5000"
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  redis_data:

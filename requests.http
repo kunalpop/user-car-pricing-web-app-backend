@@ -1,0 +1,83 @@
+###Test App
+GET http://localhost:5000/
+
+
+###User Signup
+POST http://localhost:5000/auth/signup/
+content-type: application/json
+
+{
+    "email": "kunalpop@gmail.com",
+    "password": "soni@123",
+    "role": "Admin"
+}
+
+### Find One User
+GET http://localhost:5000/auth/1
+
+### Find All Users 
+GET http://localhost:5000/auth?email=kunalpop@gmail.com
+
+### Remove User
+DELETE http://localhost:5000/auth/2
+
+### Update User
+PATCH http://localhost:5000/auth/4
+Content-Type: application/json
+
+{   
+    "password": "soni@123"
+}
+
+### Signin User
+POST http://localhost:5000/auth/signin/
+content-type: application/json
+
+{
+    "email": "kunalpop@gmail.com",
+    "password": "soni@123"
+}
+
+### Current User
+GET http://localhost:5000/auth/whoami
+
+### Logout User
+POST http://localhost:5000/auth/signout
+
+### Create report
+POST http://localhost:5000/reports
+Content-Type: application/json
+
+{
+    "make": "Totyota",
+    "model": "Camry",
+    "year": 1981,
+    "mileage": 50000,
+    "lng": 45.18435,
+    "lat": 45.12344,
+    "price": 20000
+}
+
+### Remove Report
+DELETE http://localhost:5000/reports/5
+
+### Approve Report
+Patch http://localhost:5000/reports/1
+Content-Type: application/json
+
+{
+    "approved": true
+}
+
+### Get An Estimate For An Existing Vehicle
+Get http://localhost:5000/reports?make=Ford&model=Mustang&lng=45&lat=45&mileage=20000&year=1981
+
+### Get All Reports
+Get http://localhost:5000/reports/all
+
+### Get All Approved reports
+GET http://localhost:5000/reports/approved
+
+
+### Get reports
+GET http://localhost:5000/reports/reports

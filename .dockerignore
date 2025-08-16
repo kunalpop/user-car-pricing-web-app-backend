@@ -1,0 +1,12 @@
+node_modules
+test
+.gitignore
+.git
+.prettierrc
+Dockerfile
+.env.development
+.env.test
+.eslintrc.js
+db.sqlite
+requests.http
+README.md
